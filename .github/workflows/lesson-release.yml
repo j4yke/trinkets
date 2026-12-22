@@ -1,0 +1,77 @@
+name: Lesson release
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Preview a draft PR number without closing its issue"
+        type: string
+        required: true
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  install:
+    if: >-
+      github.repository == 'j4yke/trinkets' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner) ||
+      (github.event.pull_request.merged && github.event.pull_request.user.login == 'github-actions[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'codex/lesson-')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      branch: ${{ steps.verify.outputs.branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Select the draft for a read-only rehearsal
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          PR_NUMBER: ${{ inputs.pr }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          branch=$(gh api "repos/j4yke/trinkets/pulls/$PR_NUMBER" --jq '.head.ref')
+          [[ "$branch" =~ ^codex/lesson-[0-9]+-[0-9]+-[a-f0-9]{12}$ ]]
+          git clone --quiet --depth 1 --branch "$branch" https://github.com/j4yke/trinkets.git "$RUNNER_TEMP/candidate"
+      - name: Install in a clean project
+        env:
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          source_repo=j4yke/trinkets
+          if [[ "$PREVIEW" == true ]]; then source_repo="$RUNNER_TEMP/candidate"; fi
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npx --yes skills@1.12.2 add "$source_repo" --skill trinkets -a codex -y
+      - name: Verify the rule, eval, approval and installed helper
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/lesson-release.mjs verify "$RUNNER_TEMP/consumer/.agents/skills/trinkets"
+
+  finish:
+    needs: install
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Recheck approval, mark shipped and close as completed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIED_BRANCH: ${{ needs.install.outputs.branch }}
+        run: node .github/scripts/lesson-release.mjs finish "$VERIFIED_BRANCH"

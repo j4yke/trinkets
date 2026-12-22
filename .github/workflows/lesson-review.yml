@@ -1,6 +1,11 @@
 name: Lesson review
 on:
   workflow_dispatch:
+    inputs:
+      issue:
+        description: "Optional approved issue number to catch up or retry"
+        type: string
+        required: false
   issues:
     types: [labeled, edited, reopened]
   push:
@@ -24,6 +29,7 @@ jobs:
       - name: Check the feedback workflow and bundled example
         run: |
           node --check .github/scripts/lesson-review.mjs
+          node --check .github/scripts/lesson-release.mjs
           node skills/trinkets/scripts/feedback.mjs prompts coffee-handle
           node skills/trinkets/scripts/feedback.mjs preview coffee-handle
           node skills/trinkets/scripts/feedback.mjs lessons
@@ -49,3 +55,29 @@ jobs:
       - run: node .github/scripts/lesson-review.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+
+  draft:
+    needs: [review, check]
+    if: >-
+      always() && !cancelled() && github.repository == 'j4yke/trinkets' &&
+      github.actor == github.repository_owner && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'issues' && github.event.action == 'labeled' &&
+      github.event.label.name == 'lesson:approved' && needs.review.result == 'success') ||
+      (github.event_name == 'workflow_dispatch' && inputs.issue != '' && needs.check.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    concurrency:
+      group: lesson-draft-${{ github.event.issue.number || inputs.issue }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the owner review and open a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/lesson-release.mjs draft
