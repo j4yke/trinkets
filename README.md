@@ -2,7 +2,7 @@
 
 Make small, animated illustrations with your AI assistant. Describe an object and tell it what moves.
 
-[![Download for Claude](.github/download-claude.svg)](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip)
+[![Download for Claude](.github/download-claude.svg)](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip) [![Download for ChatGPT](.github/download-chatgpt.svg)](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip)
 
 ## Try it in chat
 
@@ -26,7 +26,11 @@ The [full skill instructions](https://raw.githubusercontent.com/j4yke/trinkets/m
 
 ## Install for repeated use
 
-**Claude** · [Download the ZIP](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip) and upload it as-is in [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If your sidebar shows **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**. Then ask Claude to use Trinkets.
+Both buttons download the same `trinkets.zip` with the instructions, examples and reference images.
+
+**ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer** and select the ZIP. If your workspace doesn't have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
+
+**Claude** · Upload the ZIP as-is in [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If your sidebar shows **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**. Then ask Claude to use Trinkets.
 
 **Claude Code, Codex and other coding agents** · Run this in your project, select your agent and start a new session.
 

@@ -1,4 +1,4 @@
-name: Claude skill download
+name: Claude and ChatGPT skill download
 on:
   workflow_dispatch:
   push:
@@ -63,8 +63,8 @@ jobs:
             fi
           else
             gh release create "$tag" trinkets.zip --target "$sha" --latest \
-              --title "Trinkets for Claude · ${sha:0:7}" \
-              --notes 'Download **trinkets.zip** under Assets. Upload that file directly in Claude → Plugins → Add → Upload plugin.'
+              --title "Trinkets for Claude and ChatGPT · ${sha:0:7}" \
+              --notes 'Download **trinkets.zip** under Assets. In Claude, use Plugins → Add → Upload plugin. In ChatGPT workspaces with Skills, use Plugins → Skills → Add → Upload from your computer.'
           fi
           gh release download -p trinkets.zip -D "$RUNNER_TEMP/latest"
           cmp trinkets.zip "$RUNNER_TEMP/latest/trinkets.zip"
