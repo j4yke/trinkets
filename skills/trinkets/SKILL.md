@@ -13,6 +13,8 @@ Identify what the viewer should understand, the space available and what starts 
 
 Define the resting pose and the physical connection before drawing. What turns, slides, bends or leaves a mark? Where is its pivot or point of contact? Keep the support still. Let the action finish in a readable state. For a still request choose the pose that best explains the idea.
 
+Set the pivot of a rotating part at its axle. For an off-center hub, keep it fixed relative to its support throughout the turn, even when the support itself moves.
+
 ## Choose a viewpoint
 
 Before drawing, choose one viewpoint that makes the action clear. Project every part from that same angle. Account for foreshortening, depth and which surfaces hide others. Never turn an individual feature toward the viewer just to make it recognizable. If a detail is hidden, respect the requested viewpoint. Change the angle of the whole object only when the brief leaves it open.
