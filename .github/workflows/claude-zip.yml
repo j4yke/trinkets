@@ -1,0 +1,70 @@
+name: Claude skill download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/trinkets/**'
+      - '.github/workflows/claude-zip.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: claude-skill-download
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'j4yke/trinkets' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Package only the skill and verify the archive
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          root = Path("skills/trinkets")
+          files = {}
+          for path in sorted(root.rglob("*")):
+              if path.is_symlink():
+                  raise ValueError(f"Unexpected symlink {path}")
+              if path.is_file():
+                  files[path.relative_to("skills").as_posix()] = path.read_bytes()
+          assert files["trinkets/SKILL.md"].startswith(b"---\nname: trinkets\n")
+          assert files["trinkets/references/materials.png"].startswith(b"\x89PNG")
+          # Fixed metadata makes repeated builds of the same skill identical.
+          with ZipFile("trinkets.zip", "w") as archive:
+              for name, content in files.items():
+                  info = ZipInfo(name)
+                  info.external_attr = 0o100644 << 16
+                  archive.writestr(info, content, compress_type=ZIP_DEFLATED)
+          with ZipFile("trinkets.zip") as archive:
+              assert archive.testzip() is None
+              assert {n: archive.read(n) for n in archive.namelist()} == files
+              print(f"Verified {len(files)} files in trinkets/")
+          PY
+      - name: Publish the verified download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          tag="claude-$(sha256sum trinkets.zip | cut -c1-16)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" -p trinkets.zip -D "$RUNNER_TEMP"
+            cmp trinkets.zip "$RUNNER_TEMP/trinkets.zip"
+            if [[ "$(gh release view --json tagName -q .tagName)" != "$tag" ]]; then
+              gh release edit "$tag" --latest
+            fi
+          else
+            gh release create "$tag" trinkets.zip --target "$sha" --latest \
+              --title "Trinkets for Claude · ${sha:0:7}" \
+              --notes 'Download **trinkets.zip** under Assets. Upload that file directly in Claude → Plugins → Add → Upload plugin.'
+          fi
+          gh release download -p trinkets.zip -D "$RUNNER_TEMP/latest"
+          cmp trinkets.zip "$RUNNER_TEMP/latest/trinkets.zip"

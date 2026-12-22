@@ -1,26 +1,38 @@
 # Trinkets
 
-Trinkets helps your coding agent create small, animated illustrations for websites and apps. Describe what to draw and what should move. Your agent builds it directly in your project.
+Make small, animated illustrations with your AI assistant. Describe an object and tell it what moves.
+
+[![Download for Claude](.github/download-claude.svg)](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip)
+
+## Try it in chat
+
+Paste the repository link into a chat that can read GitHub and describe what you want.
+
+```text
+Use https://github.com/j4yke/trinkets to draw a red toaster that pops toast on tap.
+```
+
+The [full skill instructions](https://raw.githubusercontent.com/j4yke/trinkets/main/skills/trinkets/SKILL.md) and [visual references](https://raw.githubusercontent.com/j4yke/trinkets/main/skills/trinkets/references/materials.png) are public. If only this page is available, use the drawing guide below to create a self-contained HTML preview with inline SVG and CSS. For a quick demo, try a pop-up toaster, a spinning record and a camera that prints a photo.
 
 ![Trinkets examples, including an instant camera, a turntable, a toaster and two views of a latte](skills/trinkets/references/materials.png)
 
-## Install
+## Drawing guide
 
-Run this in your project, choose your coding agent, then start a new session.
+- **Shape.** Start with an original silhouette in an 80 × 80 SVG viewBox. Display it at 64–128px. Leave room for shadows and the full range of motion.
+- **Perspective.** Draw every part from the same angle. From overhead, a cup has a circular rim and a narrow solid handle. At three quarters, the rim is elliptical and the handle can show an opening.
+- **Materials.** Light the object from the upper left. Give enamel a curved highlight, steel alternating bright and dark bands, and glass a pale edge with a small white reflection. Use one strong accent color and a soft contact shadow.
+- **Movement.** Animate the working parts around their physical hinges or axles. Keep the housing still. For the toaster, clip the bread behind the front panel, lower it with the lever, then spring it up and let it settle.
+- **Interaction.** Use a button for tap and keyboard activation. Keep the object recognizable at rest, support replay and show a clear still pose for reduced motion.
+
+## Install for repeated use
+
+**Claude** · [Download the ZIP](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip) and upload it as-is in [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If your sidebar shows **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**. Then ask Claude to use Trinkets.
+
+**Claude Code, Codex and other coding agents** · Run this in your project, select your agent and start a new session.
 
 ```sh
 npx skills add j4yke/trinkets --skill trinkets
 ```
-
-## Try it
-
-> Use $trinkets to draw an 80px red toaster. When I tap it, push the lever down, then pop the toast up.
-
-> Use $trinkets to draw a latte in a green ceramic cup from directly above. On hover, make the foam form a heart.
-
-> Use $trinkets to draw a still illustration of a folded map with a glossy red pin for an empty state.
-
-For more control, specify the size, viewing angle, materials and what should stay still. Trinkets also accounts for touch, keyboard focus and reduced motion.
 
 ## Give feedback
 
