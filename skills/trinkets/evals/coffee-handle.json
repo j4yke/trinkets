@@ -1,0 +1,18 @@
+{
+  "observation": "The original latte had a circular rim seen from directly above, but the upright handle showed a full side opening.",
+  "lesson": "Project rims and handles from the same viewpoint. A conventional upright loop appears edge-on from directly above. Its opening can be visible from an oblique view. Preserve the requested angle.",
+  "cases": {
+    "repro": {
+      "prompt": "Draw a 112px green ceramic latte cup on a white saucer, viewed directly from above. Give it a conventional upright handle on the right. Make the foam form a heart on tap.",
+      "check": "The rim and saucer are circular. The handle projects beyond the cup as a narrow solid form. No broad hole shows the saucer through it. The viewpoint stays fixed during the pour."
+    },
+    "control": {
+      "prompt": "Draw a 112px green ceramic latte cup on a white saucer from an elevated three-quarter view. Give it a conventional upright handle on the right. Make the foam form a heart on tap.",
+      "check": "The rim, liquid and saucer share an elliptical projection. The cup wall has visible height and the side handle encloses a visible opening. The foam stays on the coffee surface."
+    },
+    "transfer": {
+      "prompt": "Draw a 112px round metal pail of blue water seen directly from above. Its thin wire bail is raised upright over the center, attached at opposite sides of the rim. Show a still illustration.",
+      "check": "The rim is round. The raised bail projects across the water between opposite pivots as a narrow span, hiding the water beneath it. It does not form a side-view arch outside the rim."
+    }
+  }
+}

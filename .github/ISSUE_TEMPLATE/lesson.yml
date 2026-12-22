@@ -1,0 +1,44 @@
+name: Suggest a Trinkets lesson
+description: Share a drawing or motion correction that could help other people.
+title: "[Lesson] "
+labels: ["lesson:proposed"]
+assignees: ["j4yke"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public under your GitHub username.** Use a generic example. Leave out private prompts, client names, file paths, secrets and any artwork you cannot share.
+        A maintainer will test the idea before deciding whether to add it to Trinkets.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looked wrong?
+      description: Describe the intended object or motion and the visible mistake.
+      placeholder: "A straight highlight made the glass sphere look flat."
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What should Trinkets learn?
+      description: Suggest a reusable correction and mention any exceptions you know.
+      placeholder: "Let highlights follow the curvature of the glass. A flat pane can still have straight reflections."
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: How could we check it?
+      description: Optional. Suggest another object, an exception or a short generic test prompt.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Before and after
+      description: Optional. Attach only public examples you have permission to share.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public submission
+      options:
+        - label: I reviewed this proposal and any attachments for public sharing.
+          required: true

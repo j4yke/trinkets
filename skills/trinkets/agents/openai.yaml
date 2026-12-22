@@ -1,0 +1,3 @@
+interface:
+  display_name: "Trinkets"
+  short_description: "Draw original objects and animate them with SVG and CSS"

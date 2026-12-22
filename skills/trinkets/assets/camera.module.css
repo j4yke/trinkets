@@ -1,0 +1,54 @@
+.camera {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 .3rem .35rem rgb(22 30 45 / 10%));
+}
+
+.shutter {
+  transform-origin: 64px 87px;
+}
+
+.print {
+  transform-origin: 130px 164px;
+  transform: rotate(-5deg);
+}
+
+.flash {
+  opacity: 0;
+  filter: drop-shadow(0 0 .5rem white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .camera[data-active] .shutter { animation: press .32s ease-in-out; }
+  .camera[data-active] .aperture { animation: blink .18s .12s ease-out; }
+  .camera[data-active] .flash { animation: flash .22s .14s ease-out; }
+  .camera[data-active] .print { animation: eject 1.15s ease-in-out; }
+  .camera[data-active] .photo { animation: develop 1.55s ease-out; }
+}
+
+@keyframes press {
+  45%, 60% { transform: translateY(2px) scale(.86); }
+}
+
+@keyframes blink {
+  50% { transform: scale(.15); }
+}
+
+@keyframes flash {
+  15%, 40% { opacity: 1; }
+}
+
+@keyframes eject {
+  0% { opacity: 1; }
+  14% { opacity: 0; transform: translateY(14px) rotate(-8deg); }
+  15% { opacity: 0; transform: translateY(-88px); }
+  26% { opacity: 1; transform: translateY(-88px); }
+  82% { transform: translateY(-5px); }
+  100% { transform: rotate(-5deg); }
+}
+
+@keyframes develop {
+  0%, 11%, 100% { opacity: 1; }
+  12%, 46% { opacity: 0; }
+}

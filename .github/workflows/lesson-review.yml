@@ -1,0 +1,51 @@
+name: Lesson review
+on:
+  workflow_dispatch:
+  issues:
+    types: [labeled, edited, reopened]
+  push:
+    branches: [main]
+    paths:
+      - '.github/**'
+      - 'skills/trinkets/scripts/feedback.mjs'
+      - 'skills/trinkets/evals/**'
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the feedback workflow and bundled example
+        run: |
+          node --check .github/scripts/lesson-review.mjs
+          node skills/trinkets/scripts/feedback.mjs prompts coffee-handle
+          node skills/trinkets/scripts/feedback.mjs preview coffee-handle
+          node skills/trinkets/scripts/feedback.mjs lessons
+
+  review:
+    if: >-
+      github.repository == 'j4yke/trinkets' && github.event_name == 'issues' &&
+      ((github.event.action == 'labeled' && startsWith(github.event.label.name, 'lesson:')) ||
+      (github.event.action != 'labeled' && contains(join(github.event.issue.labels.*.name, ','), 'lesson:')))
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: lesson-review-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - run: node .github/scripts/lesson-review.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
