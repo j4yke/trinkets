@@ -11,22 +11,15 @@ npx skills add j4yke/trinkets --skill trinkets
 
 Run this in your project folder, select your agent, then start a new session.
 
-<details>
-<summary>Download the ZIP for Claude or ChatGPT</summary>
+## Example prompts
 
-<p>
-  <br>
-  <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for Claude" src=".github/download-claude.svg"></a> &nbsp;
-  <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for ChatGPT" src=".github/download-chatgpt.svg"></a>
-</p>
+Ask your agent to try one of these prompts. Select a preview to open its animated SVG.
 
-Both buttons download the same [`trinkets.zip`](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip). Upload the ZIP as-is.
-
-**Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
-
-**ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
-
-</details>
+| Preview | Prompt |
+| :---: | --- |
+| [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | **Save a place** · Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
+| [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | **Tune in** · Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
+| [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | **Play a track** · Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
 
 ## Try it in chat
 
@@ -40,15 +33,21 @@ then pop the toast.
 Show me an HTML preview.
 ```
 
-## Example prompts
+<details>
+<summary>Install in Claude or ChatGPT</summary>
 
-Try one of these in the same chat. Each preview links to the animated SVG.
+<p>
+  <br>
+  <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for Claude and ChatGPT" src=".github/download.svg"></a>
+</p>
 
-| Preview | Prompt |
-| :---: | --- |
-| [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | **Save a place** · Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
-| [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | **Tune in** · Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
-| [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | **Play a track** · Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
+Upload `trinkets.zip` without unzipping it.
+
+**Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
+
+**ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
+
+</details>
 
 ## Teach Trinkets a trick
 
