@@ -2,7 +2,7 @@
   <title id="title">Trinkets — a toaster pops and an instant camera prints a photograph</title>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="1.2" fill="#d5b571" opacity=".42"/>
+      <circle cx="10" cy="10" r="1.2" fill="#151619" opacity=".15"/>
     </pattern>
     <radialGradient id="red" cx=".27" cy=".17" r=".86">
       <stop stop-color="#ffada2"/><stop offset=".4" stop-color="#ff563b"/><stop offset="1" stop-color="#d32c19"/>
@@ -66,7 +66,7 @@
     }
     @keyframes develop { 0%,50%,83%,100% { opacity:1 } 51%,65% { opacity:0 } }
   </style>
-  <rect width="1040" height="244" rx="24" fill="#fff5d9"/>
+  <rect width="1040" height="244" rx="24" fill="#fff"/>
   <rect width="1040" height="244" rx="24" fill="url(#grid)"/>
 
   <!-- trinkets in Allo Friendly 800, optical size 32. Outlined for GitHub. -->
@@ -85,6 +85,12 @@
         <path d="M-9 -2Q-7 -8 -1 -9" fill="none" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>
       </g>
     </g>
+  </g>
+
+  <path d="M40 85l11 1M45 65l14 8M63 51l6 12" fill="none" stroke="#ef5836" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#ffbc2b" stroke="#e89c13" stroke-linejoin="round">
+    <path d="M986 28Q988 41 997 42Q988 44 986 56Q984 44 975 42Q984 41 986 28Z"/>
+    <path d="M1002 21Q1003 28 1009 29Q1003 30 1002 37Q1001 30 995 29Q1001 28 1002 21Z"/>
   </g>
 
   <!-- Pop-up toaster -->
