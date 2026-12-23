@@ -1,13 +1,9 @@
 ![Trinkets — a toaster pops, the dot on the i bounces, and a camera prints a photo](.github/trinkets-banner.svg)
 
-<p align="center">
-  <strong>Give a little object a job.</strong><br>
-  Trinkets is a skill that helps your AI assistant draw and animate tiny SVGs.
-</p>
+**Give a little object a job.**<br>
+Trinkets is a skill that helps your AI assistant draw and animate tiny SVGs.
 
-<p align="center">
-  <a name="install-trinkets"></a><strong>Install for Claude Code or Codex</strong>
-</p>
+## <a name="install-trinkets"></a>Install for Claude Code or Codex
 
 ```sh
 npx skills add j4yke/trinkets --skill trinkets
@@ -18,15 +14,17 @@ Run this in your project folder, select your agent, then start a new session.
 <details>
 <summary>Download the ZIP for Claude or ChatGPT</summary>
 
-<p align="center">
-  <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for Claude" src=".github/download-claude.svg"></a>
+<p>
+  <br>
+  <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for Claude" src=".github/download-claude.svg"></a> &nbsp;
   <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for ChatGPT" src=".github/download-chatgpt.svg"></a>
 </p>
 
 Both buttons download the same [`trinkets.zip`](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip). Upload the ZIP as-is.
 
-- **Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
-- **ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
+**Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
+
+**ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
 
 </details>
 
