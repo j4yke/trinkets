@@ -5,10 +5,27 @@
   Trinkets is a skill that helps your AI assistant draw and animate tiny SVGs.
 </p>
 
+## Install Trinkets
+
+### Claude Code and Codex
+
+Run this in your project folder, select your coding agent, then start a new session.
+
+```sh
+npx skills add j4yke/trinkets --skill trinkets
+```
+
+### Claude and ChatGPT
+
 <p align="center">
   <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for Claude" src=".github/download-claude.svg"></a>
   <a href="https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip"><img alt="Download for ChatGPT" src=".github/download-chatgpt.svg"></a>
 </p>
+
+Both buttons download the same [`trinkets.zip`](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip). Upload the ZIP as-is.
+
+- **Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
+- **ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
 
 ## Try it in chat
 
@@ -31,18 +48,6 @@ Try one of these in the same chat. Each preview links to the animated SVG.
 | [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | **Save a place** · Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
 | [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | **Tune in** · Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
 | [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | **Play a track** · Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
-
-## Install Trinkets
-
-Both buttons download the same [`trinkets.zip`](https://github.com/j4yke/trinkets/releases/latest/download/trinkets.zip). Upload it as-is to keep the instructions, examples and reference images together.
-
-- **Claude** · Open [Plugins](https://claude.ai/plugins) → **Add** → **Upload plugin**. If you see **Customize**, use **Skills** → **+** → **Create skill** → **Upload a skill**.
-- **ChatGPT** · Open **Plugins** → **Skills** → **Add** → **Upload from your computer**. If your workspace doesn’t have [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [try the chat prompt](#try-it-in-chat).
-- **Claude Code, Codex and other coding agents** · Run this in your project, select your agent and start a new session.
-
-```sh
-npx skills add j4yke/trinkets --skill trinkets
-```
 
 ## Teach Trinkets a trick
 
