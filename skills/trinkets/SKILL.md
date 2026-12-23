@@ -21,7 +21,7 @@ Project the rim and handle together. From directly above, a round cup has a circ
 
 ## Build the object
 
-If you can view images, inspect the [materials sheet](references/materials.png). Pick the closest material and compare its highlights, edge contrast and shadow at small sizes. For perspective, compare the two latte views.
+If you can view images, compare highlights, edge contrast and shadows at small sizes. Use the [materials sheet](references/materials.png) for surface finishes and the two latte viewpoints. The [gallery motion sheet](references/gallery-motion.png) shows polished silver, brass, enamel and molded plastic in motion.
 
 Use the project's stack. Default to inline SVG and scoped CSS for the web. Work at the intended display size. For a small UI illustration, start with an 80 × 80 viewBox displayed at 64–128 CSS pixels. Leave room for the complete silhouette and its travel. Let the contour, a hinge, a fold or a curved tail identify the object before adding detail.
 
@@ -34,6 +34,16 @@ Light the object from the upper left. Give each material a distinct response und
 For true rotation in depth, use a small transparent sequence of rendered views with a fixed camera and lighting. A flat spin cannot show an object's edge. If rendering is unavailable, choose a movement the geometry can support, such as a hinge, a sliding latch or a traced stroke.
 
 ## Choose a motion technique
+
+Choose the closest action. Each row of the gallery motion sheet shows rest and three moments after the trigger. Adapt the timing to the new object.
+
+- **Clapperboard** — Pivot the arm at the hinge. Flash the marks at contact, then let the arm rebound.
+- **Lighter** — Clear the wick with the lid before the spark. Anchor the flicker at the wick and extinguish it before the lid closes.
+- **Desk bell** — Press the plunger, then let the dome shiver in smaller arcs over a still base.
+- **Kitchen scale** — Move the load with its tray. Let the needle peak just after the tray dips, then settle.
+- **Pocket arcade** — Press the button and refill the heart in six steps behind a fixed cutout. Keep the glass reflection still.
+- **Cassette tape** — Turn both reels in the same direction around separate axles inside the tilted shell. Leave the label fixed.
+- **Pinball machine** — Use each collision time for both the ball's change of direction and the bumper's flash.
 
 Read only the nearest example and its relevant styles. [Shared SVG construction](assets/illustration.tsx) and [motion styles](assets/paper.module.css) show the basic approach.
 
