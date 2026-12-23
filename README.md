@@ -1,6 +1,6 @@
 ![Trinkets — a toaster pops, the dot on the i bounces, and a camera prints a photo](.github/trinkets-banner.svg)
 
-**Give a little object a job.**<br>
+**Describe it. Watch it move.**<br>
 Trinkets is a skill that helps your AI assistant draw and animate tiny SVGs.
 
 ## <a name="install-trinkets"></a>Install for Claude Code or Codex
