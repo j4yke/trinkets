@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">A tonearm swings onto a spinning record and returns as the record stops</title>
+  <style>
+    .label { transform-origin:33px 39px }
+    .arm { transform-origin:62px 22px; transform:rotate(24deg) }
+    @media (prefers-reduced-motion: no-preference) {
+      .label { animation:spin 6s linear -1.8s infinite }
+      .arm { animation:cue 6s ease-in-out -1.8s infinite }
+    }
+    @keyframes spin {
+      0%,4% { transform:rotate(0); animation-timing-function:cubic-bezier(.55,0,1,1) }
+      14% { transform:rotate(72deg) }
+      79% { transform:rotate(1008deg); animation-timing-function:cubic-bezier(0,0,.45,1) }
+      89%,100% { transform:rotate(1080deg) }
+    }
+    @keyframes cue {
+      0%,7%,81%,100% { transform:rotate(0) }
+      20% { transform:rotate(24deg) }
+      68% { transform:rotate(30deg) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="body" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".44" stop-color="#f1f5fa"/><stop offset="1" stop-color="#b7c4d8"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".9" y2=".16">
+      <stop stop-color="#65758a"/><stop offset=".24" stop-color="white"/><stop offset=".53" stop-color="#b7c6df"/>
+      <stop offset=".82" stop-color="#57677d"/><stop offset="1" stop-color="#e2e9f7"/>
+    </linearGradient>
+    <linearGradient id="vinyl" x2=".6" y2="1">
+      <stop stop-color="#414759"/><stop offset=".48" stop-color="#080c17"/><stop offset="1" stop-color="#212737"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".32" y2="1">
+      <stop stop-color="#70c4ff"/><stop offset=".56" stop-color="#2574f4"/><stop offset="1" stop-color="#1048b6"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-8 40 40)" style="filter:drop-shadow(0 2px 2px #1c294433)">
+    <rect x="7" y="14" width="66" height="55" rx="7" fill="#8291a8" stroke="#63748a" stroke-width=".65"/>
+    <rect x="7" y="11" width="66" height="55" rx="7" fill="url(#body)" stroke="#9aabc1" stroke-width=".75"/>
+    <circle cx="33" cy="39" r="24" fill="url(#metal)" stroke="#6d809f" stroke-width=".7"/>
+    <circle cx="33" cy="39" r="22.5" fill="url(#vinyl)" stroke="white" stroke-width=".4"/>
+    <g fill="none" stroke="#656c7c" stroke-width=".42">
+      <circle cx="33" cy="39" r="20.5"/><circle cx="33" cy="39" r="18.9"/><circle cx="33" cy="39" r="17.3"/>
+      <circle cx="33" cy="39" r="15.5"/><circle cx="33" cy="39" r="13.8"/><circle cx="33" cy="39" r="11.8"/>
+    </g>
+    <path d="M33 39L12 32Q14 25 20 21ZM33 39L54 46Q51 53 46 57Z" fill="white" opacity=".13"/>
+    <circle cx="33" cy="39" r="9.6" fill="url(#blue)" stroke="#050d21" stroke-width="1.2"/>
+    <g class="label" fill="white">
+      <path d="M27 36Q33 28 39 36L37 36Q33 32 29 36Z"/>
+      <path d="M29 43h8m-6 2h4" stroke="white" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <circle cx="33" cy="39" r="2" stroke="#17253d" stroke-width=".9" fill="url(#metal)"/>
+    <circle cx="62" cy="22" r="6" fill="url(#metal)" stroke="#889bb2" stroke-width=".8"/>
+    <circle cx="62" cy="22" r="4.4" fill="#25304a"/>
+    <path d="M59 42H65" stroke="#647995" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="64" cy="59" r="3.6" fill="#212b40" stroke="url(#metal)" stroke-width="1.4"/>
+    <path d="M64 57v2" stroke="#fff" stroke-width="1"/>
+    <g class="arm" style="filter:drop-shadow(1px 1px 1px #14244166)">
+      <rect x="60.4" y="16" width="3.2" height="34" rx="1.4" fill="url(#metal)" stroke="#6a7890" stroke-width=".6"/>
+      <rect x="59" y="46" width="6" height="8" rx="1" fill="#1b273d"/>
+      <rect x="59.6" y="51" width="4.8" height="2.6" rx=".6" fill="url(#blue)"/>
+    </g>
+    <circle cx="62" cy="22" r="2.8" fill="url(#metal)" stroke="#c5d7ef" stroke-width=".45"/>
+    <circle cx="62" cy="22" r="1.6" fill="#435370"/>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">A mint-green pocket TV switches on, expanding a fine line into color bars</title>
+  <style>
+    .set { filter:drop-shadow(0 2px 2px #11293830) }
+    .picture { transform-origin:32px 44px }
+    .dial { transform-origin:62px 33px; transform:rotate(60deg) }
+    @media (prefers-reduced-motion: no-preference) {
+      .picture { animation:tune 5s ease-in-out -2.6s infinite }
+      .dial { animation:click 5s ease-in-out -2.6s infinite }
+      .led { animation:power 5s -2.6s infinite }
+    }
+    @keyframes tune {
+      0%,15%,87%,100% { transform:scale(0,.035) }
+      20%,24%,82% { transform:scale(1,.035) }
+      31% { transform:scale(1,1.05) }
+      35%,76% { transform:scale(1) }
+    }
+    @keyframes click {
+      0%,9%,80%,100% { transform:rotate(0) }
+      15%,74% { transform:rotate(60deg) }
+    }
+    @keyframes power { 0%,14%,81%,100% { fill:#15443e } 15%,80% { fill:#ffea7e } }
+  </style>
+  <defs>
+    <linearGradient id="mint" x2=".2" y2="1">
+      <stop stop-color="#a4f5d7"/><stop offset=".31" stop-color="#50cfb0"/>
+      <stop offset=".84" stop-color="#159481"/><stop offset="1" stop-color="#0b7468"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".87" y2=".65">
+      <stop stop-color="#788397"/><stop offset=".23" stop-color="white"/><stop offset=".48" stop-color="#9caac0"/>
+      <stop offset=".7" stop-color="#f6fcff"/><stop offset="1" stop-color="#647187"/>
+    </linearGradient>
+    <linearGradient id="dial" x2=".35" y2="1">
+      <stop stop-color="#5c6e80"/><stop offset=".62" stop-color="#273447"/><stop offset="1" stop-color="#111d2a"/>
+    </linearGradient>
+    <radialGradient id="glass" r=".7">
+      <stop offset=".55" stop-color="#131b28" stop-opacity="0"/><stop offset="1" stop-color="#131b28" stop-opacity=".55"/>
+    </radialGradient>
+    <clipPath id="tube">
+      <rect x="13" y="29" width="38" height="30" rx="7"/>
+    </clipPath>
+  </defs>
+  <g class="set" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M19 64L16 72H21L25 65M55 65L59 72H64L61 64" fill="url(#dial)" stroke="#142231" stroke-width=".8"/>
+    <path d="M26 7L40 23L56 11" fill="none" stroke="#78889c" stroke-width="1.9"/>
+    <path d="M26 6.5L40 22L56 10.5" fill="none" stroke="#dee6ef" stroke-width=".65"/>
+    <g fill="url(#steel)" stroke="#6b7b94" stroke-width=".5">
+      <circle cx="26" cy="7" r="2"/><circle cx="56" cy="11" r="2"/>
+    </g>
+    <path d="M32 23Q34 17 40 17T48 23" fill="url(#dial)"/>
+    <rect x="6" y="23" width="68" height="45" rx="9" fill="#075849"/>
+    <rect x="6" y="21" width="68" height="45" rx="9" fill="url(#mint)" stroke="#0a7c70" stroke-width=".9"/>
+    <path d="M8.6 34V30Q9 23.4 16 23.4H49" fill="none" stroke="#e6fff7" stroke-width="1.3" opacity=".85"/>
+    <rect x="9" y="25" width="46" height="38" rx="10" fill="url(#steel)" stroke="#326b6d" stroke-width=".7"/>
+    <rect x="10.8" y="26.8" width="42.4" height="34.4" rx="8.7" fill="#172637"/>
+    <g clip-path="url(#tube)">
+      <rect x="13" y="29" width="38" height="30" fill="#243144"/>
+      <g class="picture">
+        <path fill="#fff9e2" d="M13 29H51V59H13Z"/>
+        <path fill="#ffd65b" d="M18 29H51V59H18Z"/>
+        <path fill="#43d9ef" d="M23.5 29H51V59H23.5Z"/>
+        <path fill="#55d69b" d="M29 29H51V59H29Z"/>
+        <path fill="#e576df" d="M34.5 29H51V59H34.5Z"/>
+        <path fill="#ff645c" d="M40 29H51V59H40Z"/>
+        <path fill="#4168dd" d="M45.5 29H51V59H45.5Z"/>
+        <path fill="#172239" d="M13 54H51V59H13Z"/>
+        <path fill="#e4ebfa" d="M13 54H33V59H13Z"/>
+        <path d="M13 30H51M13 33H51M13 36H51M13 39H51M13 42H51M13 45H51M13 48H51M13 51H51" stroke="#101c32" opacity=".09" stroke-width=".65"/>
+      </g>
+      <rect x="13" y="29" width="38" height="30" fill="url(#glass)"/>
+      <path d="M13 29H48L13 55Z" fill="white" opacity=".16"/>
+      <path d="M15.6 39V36Q15.6 31.5 21 31.5H31" fill="none" stroke="white" stroke-width="1.45" opacity=".75"/>
+    </g>
+    <g fill="url(#dial)" stroke="url(#steel)" stroke-width="1.55">
+      <circle cx="62" cy="33" r="4.8"/><circle cx="62" cy="46" r="4.8"/>
+    </g>
+    <path class="dial" d="M60 30.6L64 35.4" stroke="white" stroke-width="1.35"/>
+    <path d="M60 48.4L64 43.6" stroke="white" stroke-width="1.35"/>
+    <path d="M58 55H68M58 58H68M58 61H64" stroke="#074b45" stroke-width="1.35"/>
+    <circle class="led" cx="68" cy="61" r="1.15" fill="#ffea7e"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">A red pin lands on a folded map and sends out a single blue ripple</title>
+  <style>
+    .paper { filter:drop-shadow(0 2px 2px #14234326) }
+    .ring { opacity:0; transform-origin:51px 48px }
+    @media (prefers-reduced-motion: no-preference) {
+      .pin { animation:drop 4s -1.6s infinite }
+      .ring { animation:ripple 4s ease-out -1.6s infinite }
+    }
+    @keyframes drop {
+      0%,9%,80%,100% { transform:translateY(-10px); opacity:0 }
+      10% { transform:translateY(-10px); opacity:1; animation-timing-function:ease-in }
+      20%,72% { transform:translateY(0); opacity:1 }
+    }
+    @keyframes ripple {
+      0%,19.99% { opacity:0; transform:scale(.5) }
+      20% { opacity:1; transform:scale(.5) }
+      42%,100% { opacity:0; transform:scale(4) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#f0f3f8"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#cbd7e6"/><stop offset=".3" stop-color="#e1e9f4"/><stop offset="1" stop-color="#f5f8fc"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#526079"/><stop offset=".4" stop-color="white"/><stop offset=".75" stop-color="#8b9ab1"/><stop offset="1" stop-color="#424d66"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".31" cy=".21" r=".82">
+      <stop stop-color="#ffb8b8"/><stop offset=".44" stop-color="#ff5268"/><stop offset=".85" stop-color="#ed1936"/><stop offset="1" stop-color="#b91533"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-6 40 47)" stroke-linecap="round" stroke-linejoin="round">
+    <g class="paper" stroke="#bcc9d9" stroke-width=".8" fill="none">
+      <path d="M9 28L29 21L50 28L70 22V63L50 69L29 62L9 68Z" fill="url(#paper)"/>
+      <path d="M29 21L50 28V69L29 62Z" fill="url(#fold)"/>
+      <path d="M10 48L29 42L50 49L69 43M18 26V65M59 27V65M10 38L29 31L50 38L69 32"/>
+      <path d="M10 30L17 27V34L10 37ZM60 47L69 44V56L60 59Z" stroke="none" fill="#a1ddbf"/>
+      <path d="M39 26Q33 39 40 48T41 65" stroke="#a0ccf5" stroke-width="3.4"/>
+      <path d="M18 54L29 50L41 54L51 48" stroke="#42669e" stroke-width="1.7" stroke-dasharray="2 3"/>
+      <circle cx="18" cy="54" r="3" fill="#26334a" stroke="white"/>
+      <circle class="ring" cx="51" cy="48" r="3" stroke="#317fef" stroke-width=".6"/>
+      <circle cx="51" cy="48" r="2.6" fill="#4189df" stroke="white"/>
+    </g>
+    <g transform="rotate(24 51 48)">
+      <g class="pin">
+        <path d="M49.4 30H52.6L52 44L51 48L50 44Z" fill="url(#steel)" stroke="#75869d" stroke-width=".35"/>
+        <circle cx="51" cy="24" r="10.4" fill="url(#ball)" stroke="#e63b54" stroke-width=".45"/>
+        <path d="M43.8 21Q45 17.5 49 16.5" stroke="white" stroke-width="1.6" opacity=".7" fill="none"/>
+        <circle cx="48" cy="19" r=".9" fill="white" opacity=".8"/>
+      </g>
+    </g>
+  </g>
+</svg>

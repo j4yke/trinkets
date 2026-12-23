@@ -22,13 +22,15 @@ then pop the toast.
 Show me an HTML preview.
 ```
 
-Swap the toaster for an object that fits your interface. Give it a trigger and one thing to do.
+## Example prompts
 
-| Where it goes | What to ask for |
-| --- | --- |
-| An upload button | Print a tiny photo from an instant camera. Let the colors develop as the file uploads. |
-| A saved place | Drop a red pin onto a folded map. Send a single ripple across the paper where the tip lands. |
-| A café loyalty card | Pour a little milk heart into a green cup of coffee when I earn a stamp. |
+Try one of these in the same chat. Each preview links to the animated SVG.
+
+| Preview | Prompt |
+| :---: | --- |
+| [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | **Save a place** · Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
+| [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | **Tune in** · Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
+| [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | **Play a track** · Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
 
 ## Install Trinkets
 
