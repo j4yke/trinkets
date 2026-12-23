@@ -5,6 +5,10 @@
   A skill for drawing tiny animated illustrations with your AI assistant.
 </p>
 
+<p align="center">
+  <a href="https://drawtrinkets.com/#examples">Explore the gallery ↗</a>
+</p>
+
 ## <a name="install-trinkets"></a>Install for Claude Code or Codex
 
 ```sh
@@ -15,13 +19,15 @@ Run this in your project folder, select your agent, then start a new session.
 
 ## Example prompts
 
-Ask your agent to try one of these prompts. Select a preview to open its animated SVG.
+Copy a prompt into your coding agent. Select a preview to open its animated SVG.
 
 | Preview | Prompt |
 | :---: | --- |
-| [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | **Save a place** · Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
-| [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | **Tune in** · Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
-| [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | **Play a track** · Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
+| [![Red pin landing on a map](.github/examples/saved-place.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/saved-place.svg) | `/trinkets` Drop a red pin onto the end of a dotted route on a folded map. Send out one blue ripple when the tip lands. |
+| [![Mint pocket TV switching on](.github/examples/pocket-tv.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/pocket-tv.svg) | `/trinkets` Draw a mint-green pocket TV. Turn the top dial and expand a thin line into color bars. |
+| [![Tonearm moving over a spinning record](.github/examples/turntable.svg)](https://raw.githubusercontent.com/j4yke/trinkets/main/.github/examples/turntable.svg) | `/trinkets` Spin a vinyl record with a blue label. Swing the tonearm onto the record, then return it to its rest as the music stops. |
+
+Have something else in mind? [Make your own prompt ↗](https://drawtrinkets.com/#create)
 
 ## Try it in chat
 
@@ -53,4 +59,4 @@ Upload `trinkets.zip` without unzipping it.
 
 ## Teach Trinkets a trick
 
-Caught a coffee handle at the wrong angle? Tell your agent what looked off and how you fixed it. Ask it to remember the correction for your project, or use `$trinkets feedback` to draft a [public lesson proposal](https://github.com/j4yke/trinkets/issues/new?template=lesson.yml). You review and submit it yourself.
+Caught a coffee handle at the wrong angle? Tell your agent what looked off and how you fixed it. Ask it to remember the correction for your project, or use `/trinkets feedback` to draft a [public lesson proposal](https://github.com/j4yke/trinkets/issues/new?template=lesson.yml). You review and submit it yourself.
