@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>An unnecessarily delightful use of SVGs.</strong><br>
-  Trinkets is a skill that helps your AI assistant draw and animate tiny SVGs.
+  Trinkets is a skill that helps your AI assistant draw and animate tiny illustrations.
 </p>
 
 ## <a name="install-trinkets"></a>Install for Claude Code or Codex
