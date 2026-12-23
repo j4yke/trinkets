@@ -1,4 +1,4 @@
-![Trinkets — a toaster pops, the dot on the i bounces, and a camera prints a photo](.github/trinkets.svg)
+![Trinkets — a toaster pops, the dot on the i bounces, and a camera prints a photo](.github/trinkets-banner.svg)
 
 <p align="center">
   <strong>Give a little object a job.</strong><br>
