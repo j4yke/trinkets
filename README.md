@@ -42,13 +42,7 @@ Both buttons download the same [`trinkets.zip`](https://github.com/j4yke/trinket
 npx skills add j4yke/trinkets --skill trinkets
 ```
 
-## Look closer
-
-Compare the two cups in the bottom row. At a three-quarter angle you can see through the handle. From directly above, the loop turns into a narrow strip of green.
-
-![Eighteen Trinkets studies showing paper, metal, enamel, glass and two views of a latte](skills/trinkets/references/materials.png)
-
-### Drawing guide
+## Drawing guide
 
 Read the [full skill](https://raw.githubusercontent.com/j4yke/trinkets/main/skills/trinkets/SKILL.md) and [materials sheet](https://raw.githubusercontent.com/j4yke/trinkets/main/skills/trinkets/references/materials.png). If this page is all you can access, use the guide below to make a self-contained HTML preview with inline SVG and CSS.
 
