@@ -1,0 +1,18 @@
+{
+  "observation": "A desk fan with an off-center axle showed 22px of blade drift when the blades rotated around the canvas center.",
+  "lesson": "Set the pivot of a rotating part at its axle. For an off-center hub, keep it fixed relative to its support throughout the turn, even when the support itself moves.",
+  "cases": {
+    "repro": {
+      "prompt": "Draw a turquoise desk fan with a short stand and a circular guard above center. On tap, spin its three orange blades through one full turn.",
+      "check": "Blades turn visibly around the off-center axle. The axle stays aligned with the stationary guard, without orbiting."
+    },
+    "control": {
+      "prompt": "Draw a small red toy car from the side. On tap, roll it to the right by one wheel circumference. Give each tire a visible spoke or marker so the turn is easy to see.",
+      "check": "Both wheel centers move along with the car. Each rotates locally, completing one turn without slipping or drifting away from the body."
+    },
+    "transfer": {
+      "prompt": "Draw a brass pendulum in a walnut wall clock. On tap, swing it once from left to right and back.",
+      "check": "The top pin is fixed and the bob traces an arc at a constant distance from it. The arm does not spin about its middle."
+    }
+  }
+}
